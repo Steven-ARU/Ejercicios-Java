@@ -6,6 +6,12 @@ public class Main {
 
     public static void main(String[] args) {
         FrutasControlador controlador = new FrutasControlador();
-        System.out.println(controlador.leer(5));
+        try {
+            System.out.println(controlador.leer(5));
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("Error: el índice no existe.");
+        } finally {
+            System.out.println("Operación de lectura finalizada");
+        }
     }
 }
