@@ -17,19 +17,23 @@ public class Prestamo implements Renovable { // implements = promete tener renov
         ejemplar.setLibre(false);                 // el ejemplar queda prestado
     }
 
+    // Método (implementa el método abstracto renovar() de Renovable): alarga la fecha de devolución otros 7 días
     @Override // avisa que este método cumple lo que pide la interfaz
     public void renovar() {
         fecha = fecha.plusDays(7); // alarga la devolución otros 7 días
     }
 
+    // Método: devuelve la fecha de devolución
     public LocalDate getFecha() {
         return fecha;
     }
 
+    // Método: devuelve el socio que hizo el préstamo
     public Socio getSocio() {
         return socio;
     }
 
+    // Método: devuelve el ejemplar prestado
     public Ejemplar getEjemplar() {
         return ejemplar;
     }

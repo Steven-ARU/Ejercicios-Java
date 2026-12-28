@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /** Un Socio ES una Persona (herencia) y puede tener 0..* préstamos. */
-public class Socio extends Persona { // extends = hereda nombre y getNombre()
+public class Socio extends Persona { // Herencia: extends = hereda nombre y getNombre() de Persona
 
     private String codigo;
     private List<Prestamo> prestamos = new ArrayList<>(); // empieza vacía = 0 préstamos
@@ -14,7 +14,7 @@ public class Socio extends Persona { // extends = hereda nombre y getNombre()
         this.codigo = codigo;
     }
 
-    /** Devuelve el préstamo, o null si el ejemplar ya está prestado. */
+    // Método: devuelve el préstamo, o null si el ejemplar ya está prestado
     public Prestamo pedirPrestamo(Ejemplar ejemplar) {
         if (!ejemplar.estaLibre()) { // "!" = NO; si no está libre, no se presta
             return null;
@@ -24,10 +24,12 @@ public class Socio extends Persona { // extends = hereda nombre y getNombre()
         return prestamo;
     }
 
+    // Método: devuelve el código del socio
     public String getCodigo() {
         return codigo;
     }
 
+    // Método: devuelve la lista de préstamos del socio
     public List<Prestamo> getPrestamos() {
         return prestamos;
     }

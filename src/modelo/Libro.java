@@ -15,11 +15,12 @@ public class Libro {
         agregarEjemplar(1); // siempre nace con 1 ejemplar: eso es el "1" de 1..*
     }
 
+    // Método: crea un Ejemplar y lo guarda en la lista del libro
     public void agregarEjemplar(int numero) {
         ejemplares.add(new Ejemplar(numero)); // el libro crea y es dueño de sus ejemplares
     }
 
-    /** Devuelve un ejemplar que no esté prestado, o null si no queda ninguno. */
+    // Método: devuelve un ejemplar que no esté prestado, o null si no queda ninguno
     public Ejemplar ejemplarLibre() {
         for (Ejemplar ejemplar : ejemplares) { // recorre la lista uno por uno
             if (ejemplar.estaLibre()) {
@@ -29,10 +30,12 @@ public class Libro {
         return null; // null = "nada"; ninguno estaba libre
     }
 
+    // Método: devuelve el título del libro
     public String getTitulo() {
         return titulo;
     }
 
+    // Método: devuelve la lista de ejemplares del libro
     public List<Ejemplar> getEjemplares() {
         return ejemplares;
     }

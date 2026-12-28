@@ -22,7 +22,7 @@ public class BibliotecaControlador {
         cargarDatosDeEjemplo(); // al crear el controlador ya hay datos para probar el menú
     }
 
-    // Datos de ejemplo: así se prueba sin escribir todo a mano. Se pueden borrar sin problema.
+    // Método: carga datos de ejemplo para probar sin escribir todo a mano. Se pueden borrar sin problema.
     private void cargarDatosDeEjemplo() {
         inscribirSocio("María López", "S-100");
         inscribirSocio("Carlos Ruiz", "S-101");
@@ -34,10 +34,12 @@ public class BibliotecaControlador {
         maria.pedirPrestamo(catalogo.get(2).ejemplarLibre());
     }
 
+    // Método: devuelve el nombre de la biblioteca para mostrarlo en el menú
     public String getNombreBiblioteca() {
         return biblioteca.getNombre();
     }
 
+    // Método: inscribe un socio; devuelve false si el código ya existe
     public boolean inscribirSocio(String nombre, String codigo) {
         if (biblioteca.buscarSocio(codigo) != null) {
             return false; // false = no se pudo: ese código ya existe
@@ -46,6 +48,7 @@ public class BibliotecaControlador {
         return true;
     }
 
+    // Método: crea un libro con sus ejemplares y lo agrega al catálogo
     public void agregarLibro(String titulo, int cantidadEjemplares) {
         Libro libro = new Libro(titulo); // ya nace con el ejemplar 1
         // el ciclo "for" repite: empieza en 2 y sube de a 1 hasta llegar a la cantidad
@@ -55,6 +58,7 @@ public class BibliotecaControlador {
         catalogo.add(libro);
     }
 
+    // Método: devuelve una línea de texto por cada libro, con sus ejemplares libres
     public List<String> listarLibros() {
         List<String> lineas = new ArrayList<>(); // lista de textos que se devolverán a la vista
         for (int i = 0; i < catalogo.size(); i++) {
@@ -71,6 +75,7 @@ public class BibliotecaControlador {
         return lineas;
     }
 
+    // Método: presta un ejemplar libre del libro elegido y devuelve el mensaje
     public String prestar(String codigoSocio, int posicionLibro) {
         Socio socio = biblioteca.buscarSocio(codigoSocio);
         if (socio == null) {
@@ -88,6 +93,7 @@ public class BibliotecaControlador {
         return bibliotecario.registrar(prestamo);
     }
 
+    // Método: renueva un préstamo del socio y devuelve el mensaje
     public String renovar(String codigoSocio, int numeroPrestamo) {
         Socio socio = biblioteca.buscarSocio(codigoSocio);
         if (socio == null) {
@@ -101,7 +107,7 @@ public class BibliotecaControlador {
         return "Renovado. Nueva fecha de devolución: " + prestamo.getFecha();
     }
 
-    /** Devuelve null si el socio no existe (la vista lo distingue de una lista vacía). */
+    // Método: devuelve los préstamos del socio como texto; null si el socio no existe (la vista lo distingue de una lista vacía)
     public List<String> prestamosDe(String codigoSocio) {
         Socio socio = biblioteca.buscarSocio(codigoSocio);
         if (socio == null) {
@@ -117,6 +123,7 @@ public class BibliotecaControlador {
         return lineas;
     }
 
+    // Método: busca el título del libro al que pertenece un ejemplar.
     // El Ejemplar no conoce a su Libro (como en el diagrama), así que se busca en el catálogo.
     private String tituloDe(Ejemplar ejemplar) {
         for (Libro libro : catalogo) {

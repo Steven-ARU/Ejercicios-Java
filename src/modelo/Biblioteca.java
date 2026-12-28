@@ -13,10 +13,12 @@ public class Biblioteca {
         this.nombre = nombre;
     }
 
+    // Método: agrega un socio a la biblioteca
     public void inscribir(Socio socio) {
         socios.add(socio);
     }
 
+    // Método: busca un socio por su código; devuelve null si no existe
     public Socio buscarSocio(String codigo) {
         for (Socio socio : socios) {
             if (socio.getCodigo().equals(codigo)) { // equals compara textos (no uses ==)
@@ -26,10 +28,12 @@ public class Biblioteca {
         return null; // no se encontró
     }
 
+    // Método: devuelve el nombre de la biblioteca
     public String getNombre() {
         return nombre;
     }
 
+    // Método: devuelve la lista de socios
     public List<Socio> getSocios() {
         return socios;
     }

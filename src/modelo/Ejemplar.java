@@ -11,14 +11,17 @@ public class Ejemplar {
         this.numero = numero;
     }
 
+    // Método: devuelve el número del ejemplar
     public int getNumero() {
         return numero;
     }
 
+    // Método: dice si el ejemplar está disponible (true) o prestado (false)
     public boolean estaLibre() {
         return libre;
     }
 
+    // Método: cambia el estado del ejemplar (disponible o prestado)
     void setLibre(boolean libre) {     // paquete: solo Prestamo lo cambia
         this.libre = libre;
     }
